@@ -310,7 +310,7 @@ const AddInvoice = () => {
   useEffect(() => {
     const markup = parseFloat(formData.markup) || 0;
     const netAmount = parseFloat(formData.netAmount) || 0;
-    const gst = (5 / 100) * markup;
+    const gst = (6 / 100) * markup;
 
     setFormData({
       ...formData,
