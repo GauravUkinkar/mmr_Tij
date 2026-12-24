@@ -7,6 +7,8 @@ import { DataContext } from "../../Context";
 import { DatePicker } from "antd";
 import moment from "moment";
 
+import { FaRegEdit } from "react-icons/fa";
+import { FaRegTrashAlt } from "react-icons/fa";
 import { FaRegFilePdf } from "react-icons/fa";
 import { Tooltip } from "react-tooltip";
 import ExportDataToExcel from "../../comps/ExportData";
@@ -149,8 +151,7 @@ const DataView = () => {
       if (!confirm) return;
 
       const data = await axios.delete(
-        `${
-          import.meta.env.VITE_PORT_FRONTEND
+        `${import.meta.env.VITE_PORT_FRONTEND
         }api/master/deleteMasterData?masterId=${id}`
       );
 
@@ -620,29 +621,33 @@ const DataView = () => {
         <span className="flex gap-2">
           <button
             type="button"
-            className="bg-blue-500 !text-white px-2 py-1 rounded cursor-pointer"
+            title="Edit Invoice"
+            aria-label="Edit Invoice"
+            className="bg-blue-500 hover:bg-blue-600 !text-white p-2 rounded cursor-pointer inline-flex items-center justify-center"
             onClick={() => navigatetoAddData(record.masterId)}
           >
-            Edit
+            <FaRegEdit size={18} />
           </button>
 
           <button
             type="button"
-            className="bg-red-500 !text-white px-2 py-1 rounded cursor-pointer"
+            title="Delete Invoice"
+            aria-label="Delete Invoice"
+            className="bg-red-500 hover:bg-red-600 !text-white p-2 rounded cursor-pointer inline-flex items-center justify-center"
             onClick={() => deleteData(record.masterId)}
           >
-            Delete
+            <FaRegTrashAlt size={18} />
           </button>
 
-           <button
-        type="button"
-        title="Download Invoice PDF"
-        aria-label="Download Invoice PDF"
-        className="bg-green-500 hover:bg-green-600 !text-white p-2 rounded cursor-pointer inline-flex items-center justify-center"
-        onClick={() => handleDownloadPDF(record)}
-      >
-        <FaRegFilePdf size={18} />
-      </button>
+          <button
+            type="button"
+            title="Download Invoice PDF"
+            aria-label="Download Invoice PDF"
+            className="bg-green-500 hover:bg-green-600 !text-white p-2 rounded cursor-pointer inline-flex items-center justify-center"
+            onClick={() => handleDownloadPDF(record)}
+          >
+            <FaRegFilePdf size={18} />
+          </button>
         </span>
       ),
     },
@@ -723,7 +728,7 @@ const DataView = () => {
 
                   netAmount: item.netAmount
                     ? parseFloat(item.netAmount.toString().replace(/,/g, "")) %
-                        1 ===
+                      1 ===
                       0
                       ? parseInt(item.netAmount.toString().replace(/,/g, ""))
                       : parseFloat(item.netAmount.toString().replace(/,/g, ""))
@@ -731,19 +736,19 @@ const DataView = () => {
 
                   totalAmount: item.totalAmount
                     ? parseFloat(
-                        item.totalAmount.toString().replace(/,/g, "")
-                      ) %
-                        1 ===
+                      item.totalAmount.toString().replace(/,/g, "")
+                    ) %
+                      1 ===
                       0
                       ? parseInt(item.totalAmount.toString().replace(/,/g, ""))
                       : parseFloat(
-                          item.totalAmount.toString().replace(/,/g, "")
-                        )
+                        item.totalAmount.toString().replace(/,/g, "")
+                      )
                     : 0,
 
                   markup: item.markup
                     ? parseFloat(item.markup.toString().replace(/,/g, "")) %
-                        1 ===
+                      1 ===
                       0
                       ? parseInt(item.markup.toString().replace(/,/g, ""))
                       : parseFloat(item.markup.toString().replace(/,/g, ""))
@@ -758,14 +763,14 @@ const DataView = () => {
 
                   cancelCharge: item.cancelCharge
                     ? parseFloat(
-                        item.cancelCharge.toString().replace(/,/g, "")
-                      ) %
-                        1 ===
+                      item.cancelCharge.toString().replace(/,/g, "")
+                    ) %
+                      1 ===
                       0
                       ? parseInt(item.cancelCharge.toString().replace(/,/g, ""))
                       : parseFloat(
-                          item.cancelCharge.toString().replace(/,/g, "")
-                        )
+                        item.cancelCharge.toString().replace(/,/g, "")
+                      )
                     : 0,
                 };
               });
